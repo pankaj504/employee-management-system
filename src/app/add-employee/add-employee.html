@@ -1,0 +1,97 @@
+<div class="d-flex justify-content-center mt-3 addEmployee">
+  <form class="d-flex flex-column gap-3 w-40" [formGroup]="employeeAddForm" (ngSubmit)="onSubmit()">
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>First Name:</label
+      ><input type="text" class="border-0 rounded-pill form-check" formControlName="firstName" />
+      <small
+        class="text-danger"
+        *ngIf="
+          employeeAddForm.get('firstName')?.invalid && employeeAddForm.get('firstName')?.touched
+        "
+      >
+        First name is required
+      </small>
+    </div>
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>Last Name:</label
+      ><input type="text" class="border-0 rounded-pill form-check" formControlName="lastName" />
+      <small
+        class="text-danger"
+        *ngIf="employeeAddForm.get('lastName')?.invalid && employeeAddForm.get('lastName')?.touched"
+      >
+        Last name is required
+      </small>
+    </div>
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>Age:</label
+      ><input type="number" class="border-0 rounded-pill form-check" formControlName="age" />
+      <small
+        class="text-danger"
+        *ngIf="
+        employeeAddForm.get('age')?.errors?.['min'] &&
+        employeeAddForm.get('age')?.touched
+      "
+      >
+        Age must be at least 18
+      </small>
+
+      <small
+        class="text-danger"
+        *ngIf="
+        employeeAddForm.get('age')?.errors?.['required'] &&
+        employeeAddForm.get('age')?.touched
+      "
+      >
+        Age is required
+      </small>
+    </div>
+
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>City</label
+      ><input type="text" class="border-0 rounded-pill form-check" formControlName="city" />
+      <small
+        class="text-danger"
+        *ngIf="employeeAddForm.get('city')?.invalid && employeeAddForm.get('city')?.touched"
+      >
+        city is required
+      </small>
+    </div>
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>State:</label
+      ><input type="text" class="border-0 rounded-pill form-check" formControlName="state" />
+      <small
+        class="text-danger"
+        *ngIf="employeeAddForm.get('state')?.invalid && employeeAddForm.get('state')?.touched"
+      >
+        state is required
+      </small>
+    </div>
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>Join At:</label
+      ><input type="date" class="border-0 rounded-pill form-check small" formControlName="joinAt" />
+      <small
+        class="text-danger"
+        *ngIf="employeeAddForm.get('joinAt')?.invalid && employeeAddForm.get('joinAt')?.touched"
+      >
+        joining date is required
+      </small>
+    </div>
+    <div class="d-flex gap-2 bg-info p-2 rounded-3 text-danger justify-content-between">
+      <label>Salary:</label
+      ><input type="number" class="border-0 rounded-pill form-check" formControlName="salary" />
+      <small
+        class="text-danger"
+        *ngIf="employeeAddForm.get('salary')?.invalid && employeeAddForm.get('salary')?.touched"
+      >
+        salary is required
+      </small>
+    </div>
+    <button class="btn btn-dark text-white" type="submit">Add</button>
+    <small
+      class="text-danger"
+      *ngIf="employeeAddForm.get('lastName')?.invalid && employeeAddForm.get('lastName')?.touched"
+    >
+      Last name is required
+    </small>
+  </form>
+</div>

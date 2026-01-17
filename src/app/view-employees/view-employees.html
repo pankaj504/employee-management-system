@@ -1,0 +1,43 @@
+<div *ngIf="viewEmployee() as emp" class="mt-4 container">
+  <h2 class="text-center bg-info py-2">Employee Details</h2>
+  <table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Join Date</th>
+        <th>Salary</th>
+      </tr>
+    </thead>
+    <tbody class="bg-primary">
+      <tr>
+        <td class="text-success fw-bold">
+          {{ emp.id }}
+        </td>
+        <td>
+          {{ emp.firstName }}
+        </td>
+        <td>
+          {{ emp.lastName }}
+        </td>
+        <td>
+          {{ emp.age }}
+        </td>
+        <td>
+          {{ emp.city }}
+        </td>
+        <td>
+          {{ emp.state }}
+        </td>
+        <td>
+          {{ emp.joinAt }}
+        </td>
+        <td><span class="text-danger">$</span> {{ emp.salary }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
